@@ -51,6 +51,7 @@ graph TD
 | T-10 | Test temporary-path persistence and all deterministic I/O failures. | `[x]` Done |
 | T-11 | Test HTTP API, ephemeral-port server, loopback binding, and startup failures. | `[x]` Done |
 | T-12 | Document exact start command/URL/persistence path and perform two-viewport smoke check. | `[x]` Done |
+| CR-05 (Supplemental) | Add deterministic directory-channel opener injection and test access-denied sync behavior. | `[x]` Done |
 
 # 4. Detailed Task Breakdown
 
@@ -241,6 +242,19 @@ graph TD
 - **Maven dependencies with pinned versions:** None
 - **Acceptance criteria:** README contains exactly `.\mvnw.cmd compile exec:java` for Windows or `./mvnw compile exec:java` for Unix and `http://127.0.0.1:8080/`; README states the runtime persistence path `data/runtime/reading-shelf.json` and that `data/reading-shelf.json` is untouched; modern-browser smoke runs at `1280 × 800` and `375 × 667`, with inventory, create, status change, invalid-field feedback, no clipping/overlap, and no required horizontal page scrolling; F-04 mitigation is documented and checked.
 - **Implementation note:** Replaced the scaffold README with SCRUM-193 startup, persistence, test, and two-viewport responsive smoke documentation. Documented the Windows and Unix commands, loopback URL, runtime/legacy data paths, data exclusion, verify commands, and manual smoke procedure. No production code, test, pom, UI, or later task files changed.
+
+## CR-05 — Deterministic Directory-Sync Opener Test (Supplemental)
+
+- **Status:** `[x]` Done
+- **Description:** Add a package-private injectable directory-channel opener to the Java NIO implementation while preserving its normal NIO default, and deterministically verify the access-denied directory-sync outcome.
+- **Dependencies:** T-04, T-10 (both Done)
+- **Requirement IDs:** NFR-02
+- **Architecture component:** JSON Persistence; Automated Test Suite
+- **Production files:** `src/main/java/org/example/reading/persistence/ReadingShelfIo.java`
+- **Test files:** `src/test/java/org/example/reading/persistence/ReadingShelfIoTest.java`
+- **Maven dependencies with pinned versions:** None
+- **Acceptance criteria:** `syncDirectory(Path)` uses the injected opener; the default opener uses `FileChannel.open` with `StandardOpenOption.READ`; an injected `AccessDeniedException` results in `UnsupportedOperationException` with the original exception as its cause; the test uses a JUnit temporary path and does not rely on Windows permissions.
+- **Implementation note:** Added the package-private opener and injectable constructor to `NioReadingShelfIo`, retaining the no-argument NIO default. Added the deterministic `NFR-02` test and verified it with `.\\mvnw.cmd -Dtest=ReadingShelfIoTest test` (1 test passed; 0 failures/errors). No dependencies were added.
 
 # 5. Blocked Tasks & Risks
 

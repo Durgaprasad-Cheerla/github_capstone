@@ -38,6 +38,17 @@ public interface ReadingShelfIo {
     }
 
     final class NioReadingShelfIo implements ReadingShelfIo {
+        private final DirectoryChannelOpener directoryChannelOpener;
+
+        public NioReadingShelfIo() {
+            this(directory -> FileChannel.open(directory, StandardOpenOption.READ));
+        }
+
+        NioReadingShelfIo(DirectoryChannelOpener directoryChannelOpener) {
+            this.directoryChannelOpener = java.util.Objects.requireNonNull(
+                    directoryChannelOpener, "directoryChannelOpener");
+        }
+
         @Override
         public boolean exists(Path path) throws IOException {
             return Files.exists(path);
@@ -82,14 +93,18 @@ public interface ReadingShelfIo {
 
         @Override
         public void syncDirectory(Path directory) throws IOException {
-            try (FileChannel channel = FileChannel.open(directory,
-                    StandardOpenOption.READ)) {
+            try (FileChannel channel = directoryChannelOpener.open(directory)) {
                 channel.force(true);
             } catch (AccessDeniedException exception) {
                 throw new UnsupportedOperationException(
                         "Parent-directory synchronization is unsupported on this platform",
                         exception);
             }
+        }
+
+        @FunctionalInterface
+        interface DirectoryChannelOpener {
+            FileChannel open(Path directory) throws IOException;
         }
 
         @Override

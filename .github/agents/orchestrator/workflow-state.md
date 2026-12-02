@@ -11,7 +11,7 @@ This file is the Orchestrator Agent's resumable operational record. Update it af
 | Phase status | `BLOCKED` |
 | Current owner | `orchestrator-agent` |
 | Next eligible phase | `PR` |
-| Last updated | `2026-11-24` |
+| Last updated | `2026-12-02` |
 
 Allowed phase statuses: `NOT_STARTED`, `IN_PROGRESS`, `WAITING_FOR_USER`, `BLOCKED`, `DONE`.
 
@@ -31,14 +31,14 @@ Mark a phase `DONE` only after its exit evidence and approval gate are satisfied
 | 8 | `PLANNING_APPROVAL` | `DONE` | `impl-plan.md` approved | Approved 2026-11-24 |
 | 9 | `IMPLEMENTATION` | `DONE` | T-01 through T-12 complete; review remediation complete; Maven verify passes 74 tests | Implementation final approval approved; CR remediation complete |
 | 10 | `IMPLEMENTATION_APPROVAL` | `DONE` | Completed implementation summary and Maven verify evidence | Approved 2026-11-24 |
-| 9 | `IMPLEMENTATION` | `DONE` | CR-01, CR-02, and CR-04 remediation complete | Maven verify passes 74 tests |
-| 11 | `REVIEW` | `DONE` | `code-review.md` final re-review; no Critical/High findings | CR-03 browser smoke remains deferred |
-| 12 | `REVIEW_APPROVAL` | `DONE` | Review verdict: Approved with conditions | Approved 2026-11-24 |
-| 13 | `VERIFICATION` | `DONE` | `verification-report.md` verdict: Passed with accepted exceptions; clean verify 74 tests passed | CR-03/NFR-03 accepted exception |
-| 14 | `VERIFICATION_APPROVAL` | `DONE` | Verification report approved | Approved 2026-11-25 |
-| 15 | `PR` | `BLOCKED` | Prepared CHANGELOG.md draft; no commit/push/PR | Committed implementation/base-head diff is empty; implementation changes are unstaged |
-| 15 | `PR` | `NOT_STARTED` | Approved changelog-only commit/push; approved title/body; created PR URL/number | Separate approvals for exact changelog commit/push and PR creation |
-| 16 | `COMPLETED` | `NOT_STARTED` | PR is open and awaiting human review/merge | Confirmed PR URL/number |
+| 9 | `IMPLEMENTATION` | `DONE` | Supplemental CR-05 regression-test task implemented | `.\mvnw.cmd -Dtest=ReadingShelfIoTest test` passed 1 test |
+| 10 | `IMPLEMENTATION_APPROVAL` | `DONE` | Supplemental implementation summary and targeted test evidence | Approved 2026-12-02 |
+| 11 | `REVIEW` | `DONE` | Focused review finds CR-05 resolved | No Critical/High findings open; CR-03 deferred |
+| 12 | `REVIEW_APPROVAL` | `DONE` | Focused `code-review.md` approval | Approved 2026-12-02 |
+| 13 | `VERIFICATION` | `DONE` | `verification-report.md` revised with current results and accepted exceptions | Clean verify 76 tests; Windows HTTP create 201; no browser/dependency-scan clean claim |
+| 14 | `VERIFICATION_APPROVAL` | `DONE` | Revised report verdict: Passed with accepted exceptions | Approved 2026-12-02 |
+| 15 | `PR` | `IN_PROGRESS` | PR #9 is open; exact follow-up body drafted | Six local files remain uncommitted; orchestrator/PR-agent cannot commit these project changes; separate push and PR-body approvals required |
+| 16 | `COMPLETED` | `NOT_STARTED` | Follow-up gates for PR #9 remain | No merge claimed |
 
 ## Decision and Handoff Log
 
@@ -90,12 +90,31 @@ Mark a phase `DONE` only after its exit evidence and approval gate are satisfied
 | 2026-11-25 | `VERIFICATION_APPROVAL` | verification-report.md | User approved verification report | APPROVED | Passed with accepted exceptions; authorized PR preparation |
 | 2026-11-25 | `PR` | PR Agent | PR preparation entered | IN_PROGRESS | No commit, push, or PR creation until separate approvals |
 | 2026-11-25 | `PR` | CHANGELOG.md; branch diff | PR preparation blocked | BLOCKED | Prepared changelog draft exists; implementation changes are unstaged and committed base/head diff is empty |
+| 2026-11-25 | `PR` | Implementation commit 8ecdcdc | Implementation commit pushed | DONE | Pushed to origin/github_capstone_execution |
+| 2026-11-25 | `PR` | Changelog commit 8f5e001 | Changelog commit pushed | DONE | Pushed only CHANGELOG.md |
+| 2026-11-25 | `PR` | PR #9 | PR created and confirmed open | DONE | https://github.com/Durgaprasad-Cheerla/github_capstone/pull/9 |
+| 2026-11-25 | `COMPLETED` | Workflow | Final PR handoff completed | DONE | Awaiting human review/merge; no merge claimed |
+| 2026-11-25 | `PR` | Implementation commit 8ecdcdc | Implementation push completed | DONE | Pushed to origin/github_capstone_execution |
+| 2026-11-25 | `PR` | CHANGELOG.md commit/push | Changelog commit/push approved | IN_PROGRESS | Stage only CHANGELOG.md; commit and push |
+| 2026-12-02 | `REVIEW` | Commit `0c9bb57` | Focused post-fix re-review completed | WAITING_FOR_USER | `code-review.md` updated; CR-01 resolved, CR-05 open Medium test gap, CR-03 remains deferred; no browser/dependency-scan/75-test claims made by reviewer |
+| 2026-12-02 | `REVIEW_APPROVAL` | CR-05 | User approved pursuing focused regression-test remediation | APPROVED_FOR_FIX | Specific implementation proposal and task-level approval still required |
+| 2026-12-02 | `IMPLEMENTATION` | Supplemental CR-05 task | Implementation agent submitted exact proposal | WAITING_FOR_USER | Add injectable directory-channel opener and deterministic `AccessDeniedException` translation test; no files edited |
+| 2026-12-02 | `IMPLEMENTATION_APPROVAL` | Supplemental CR-05 task | Implementation completed and targeted test verified | WAITING_FOR_USER | User approved exact proposal; `ReadingShelfIoTest` passes 1/1; changes in `ReadingShelfIo.java`, `ReadingShelfIoTest.java`, and `impl-plan.md` |
+| 2026-12-02 | `IMPLEMENTATION_APPROVAL` | Supplemental CR-05 task | User approved implementation | APPROVED | Authorized focused re-review |
+| 2026-12-02 | `REVIEW` | Supplemental CR-05 task | Focused re-review completed | WAITING_FOR_USER | `code-review.md` updated; CR-05 resolved; CR-03 remains deferred; dependency alert status remains unknown |
+| 2026-12-02 | `REVIEW_APPROVAL` | `code-review.md` | User approved focused re-review | APPROVED | Authorized Verification Agent handoff |
+| 2026-12-02 | `VERIFICATION` | `verification-report.md` | Clean verification and document checks completed | WAITING_FOR_USER | `.\mvnw.cmd clean verify` passed 76 tests; Windows HTTP create returned 201 with platform-limited warning; report fails handoff due stale statuses in `architecture.md`, `design-review.md`, `impl-plan.md`, and `code-review.md`; Dependabot alerts disabled; CR-03 remains previously accepted/deferred |
+| 2026-12-02 | `VERIFICATION` | Document-quality findings | User accepted stale approval/task-status text as historical metadata | ACCEPTED_EXCEPTION | Authorized revised report disposition; does not imply the documents are internally consistent or Dependabot status is clean |
+| 2026-12-02 | `VERIFICATION` | `verification-report.md` | Report disposition revised | WAITING_FOR_USER | Passed with accepted exceptions; 76 tests and Windows HTTP create evidence; historical metadata and CR-03 accepted; dependency scan unavailable; explicit report approval pending |
+| 2026-12-02 | `VERIFICATION_APPROVAL` | `verification-report.md` | User approved revised report | APPROVED | Authorized PR-phase preparation; no commit/push or PR-body edit implied beyond explicit PR-update authorization |
+| 2026-12-02 | `PR` | PR #9 follow-up | PR agent drafted exact body and identified local change set | WAITING_FOR_USER | No files committed/pushed and PR not edited; title/branches unchanged; six follow-up files remain local; separate body approval and remote-head update are prerequisites |
+| 2026-12-02 | `PR` | Six-file follow-up commit/push | User authorized commit and push | BLOCKED | No commit or push performed: current orchestrator/PR-agent role cannot commit/push non-changelog project files; user must run commands manually |
 
 ## Active Blockers
 
 | Phase | Blocker | Owner to resolve | Required action |
 |---|---|---|---|
-| `PR` | Committed base/head diff is empty; implementation files are unstaged, so a changelog-only commit/push would not produce the SCRUM-193 feature PR | `orchestrator-agent / pr-agent` | Commit implementation via the approved workflow or provide a separate branch/diff before changelog commit/push and PR creation |
+| `PR` | Six follow-up files remain local; remote PR #9 body still reports 74 tests. User authorized push, but this role cannot push non-changelog project files. | `user` | Manually commit/push the six files to `origin/github_capstone_execution`; then approve the exact PR body before PR-agent edits PR #9 |
 
 ## Maintenance Rules
 
