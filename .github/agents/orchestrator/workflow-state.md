@@ -7,10 +7,10 @@ This file is the Orchestrator Agent's resumable operational record. Update it af
 | Field | Value |
 |---|---|
 | Project/repository | `Durgaprasad-Cheerla/github_capstone` |
-| Current phase | `PR` |
-| Phase status | `BLOCKED` |
+| Current phase | `COMPLETED` |
+| Phase status | `DONE` |
 | Current owner | `orchestrator-agent` |
-| Next eligible phase | `PR` |
+| Next eligible phase | `COMPLETED` |
 | Last updated | `2026-12-02` |
 
 Allowed phase statuses: `NOT_STARTED`, `IN_PROGRESS`, `WAITING_FOR_USER`, `BLOCKED`, `DONE`.
@@ -37,8 +37,8 @@ Mark a phase `DONE` only after its exit evidence and approval gate are satisfied
 | 12 | `REVIEW_APPROVAL` | `DONE` | Focused `code-review.md` approval | Approved 2026-12-02 |
 | 13 | `VERIFICATION` | `DONE` | `verification-report.md` revised with current results and accepted exceptions | Clean verify 76 tests; Windows HTTP create 201; no browser/dependency-scan clean claim |
 | 14 | `VERIFICATION_APPROVAL` | `DONE` | Revised report verdict: Passed with accepted exceptions | Approved 2026-12-02 |
-| 15 | `PR` | `IN_PROGRESS` | PR #9 is open; exact follow-up body drafted | Six local files remain uncommitted; orchestrator/PR-agent cannot commit these project changes; separate push and PR-body approvals required |
-| 16 | `COMPLETED` | `NOT_STARTED` | Follow-up gates for PR #9 remain | No merge claimed |
+| 15 | `PR` | `DONE` | Approved PR #9 title/body updated; pushed head verified | PR #9 open at `14d48cd`; test command corrected and confirmed |
+| 16 | `COMPLETED` | `DONE` | PR #9 is open awaiting human review/merge | No merge claimed |
 
 ## Decision and Handoff Log
 
@@ -109,12 +109,15 @@ Mark a phase `DONE` only after its exit evidence and approval gate are satisfied
 | 2026-12-02 | `VERIFICATION_APPROVAL` | `verification-report.md` | User approved revised report | APPROVED | Authorized PR-phase preparation; no commit/push or PR-body edit implied beyond explicit PR-update authorization |
 | 2026-12-02 | `PR` | PR #9 follow-up | PR agent drafted exact body and identified local change set | WAITING_FOR_USER | No files committed/pushed and PR not edited; title/branches unchanged; six follow-up files remain local; separate body approval and remote-head update are prerequisites |
 | 2026-12-02 | `PR` | Six-file follow-up commit/push | User authorized commit and push | BLOCKED | No commit or push performed: current orchestrator/PR-agent role cannot commit/push non-changelog project files; user must run commands manually |
+| 2026-12-02 | `PR` | SCRUM-193 follow-up commits | User reported changes pushed; remote verified | DONE | HEAD and origin branch both `14d48cd9413d8ad16b8d8f4af0528ba1af346f52`; `e86baaa` and `14d48cd` contain the six-file follow-up |
+| 2026-12-02 | `PR` | PR #9 body update | Approved description applied and command typo corrected | DONE | PR is OPEN; title and body verified; head `14d48cd9413d8ad16b8d8f4af0528ba1af346f52`, base `e78349cb9236e2083af5491d1ed2978d0cb5f018` |
+| 2026-12-02 | `COMPLETED` | SCRUM-193 follow-up | PR handoff complete | DONE | PR #9 updated and awaiting human review/merge; no merge claimed |
 
 ## Active Blockers
 
 | Phase | Blocker | Owner to resolve | Required action |
 |---|---|---|---|
-| `PR` | Six follow-up files remain local; remote PR #9 body still reports 74 tests. User authorized push, but this role cannot push non-changelog project files. | `user` | Manually commit/push the six files to `origin/github_capstone_execution`; then approve the exact PR body before PR-agent edits PR #9 |
+| `COMPLETED` | None | - | No blocker; PR awaits human review and merge |
 
 ## Maintenance Rules
 
