@@ -55,3 +55,21 @@ The current test suite checks that the application entry point runs. Run the app
 ```powershell
 .\mvnw.cmd exec:java
 ```
+
+## Running the Personal Reading Shelf (SCRUM-240)
+
+Start the app (binds to loopback only):
+
+```powershell
+.\mvnw.cmd compile exec:java
+```
+
+Then open: **http://127.0.0.1:8080/**
+
+Configuration (system properties):
+- `-Dapp.port=8080` — HTTP port (default `8080`)
+- `-Dapp.dataDir=data` — data directory (default `data`, file `data/books.json`, gitignored)
+
+Example: `.\mvnw.cmd compile exec:java "-Dapp.port=9090"`
+
+API: `GET /api/books`, `POST /api/books`, `PUT /api/books/{id}/status`.

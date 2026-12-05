@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Reading Shelf</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Personal Reading Shelf</h1>
+
+    <section id="add-section">
+      <h2>Add a book</h2>
+      <form id="add-form" novalidate>
+        <label>Title <input type="text" id="title" name="title"></label>
+        <span class="field-error" id="title-error"></span>
+        <label>Author <input type="text" id="author" name="author"></label>
+        <span class="field-error" id="author-error"></span>
+        <label>Status
+          <select id="status" name="status">
+            <option value="TO_READ">To Read</option>
+            <option value="READING">Reading</option>
+            <option value="FINISHED">Finished</option>
+          </select>
+        </label>
+        <span class="field-error" id="status-error"></span>
+        <button type="submit" id="add-btn">Add Book</button>
+        <div class="form-error" id="form-error" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="filters" aria-label="Status filters">
+      <button type="button" class="filter active" data-filter="ALL" aria-pressed="true">All (<span id="count-ALL">0</span>)</button>
+      <button type="button" class="filter" data-filter="TO_READ" aria-pressed="false">To Read (<span id="count-TO_READ">0</span>)</button>
+      <button type="button" class="filter" data-filter="READING" aria-pressed="false">Reading (<span id="count-READING">0</span>)</button>
+      <button type="button" class="filter" data-filter="FINISHED" aria-pressed="false">Finished (<span id="count-FINISHED">0</span>)</button>
+    </section>
+
+    <section id="list-section">
+      <p id="loading">Loading...</p>
+      <p id="empty" hidden></p>
+      <ul id="book-list"></ul>
+    </section>
+
+    <div id="global-error" role="alert"></div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
