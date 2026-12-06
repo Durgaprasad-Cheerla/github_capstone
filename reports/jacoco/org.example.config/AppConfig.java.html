@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">github_capstone</a> &gt; <a href="index.source.html" class="el_package">org.example.config</a> &gt; <span class="el_source">AppConfig.java</span></div><h1>AppConfig.java</h1><pre class="source lang-java linenums">package org.example.config;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+/**
+ * Application configuration. Host is fixed to loopback.
+ *
+ * @param port    TCP port to bind
+ * @param dataDir directory holding runtime data
+ */
+<span class="fc" id="L12">public record AppConfig(int port, Path dataDir) {</span>
+
+    /** Loopback host; the server never binds elsewhere. */
+    public static final String HOST = &quot;127.0.0.1&quot;;
+
+    /**
+     * Reads configuration from system properties app.port (default 8080)
+     * and app.dataDir (default &quot;data&quot;).
+     *
+     * @return the configuration
+     * @throws IllegalArgumentException if the port is invalid
+     */
+    public static AppConfig fromSystemProperties() {
+<span class="nc" id="L25">        String portText = System.getProperty(&quot;app.port&quot;, &quot;8080&quot;);</span>
+        int port;
+        try {
+<span class="nc" id="L28">            port = Integer.parseInt(portText.trim());</span>
+<span class="nc" id="L29">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L30">            throw new IllegalArgumentException(&quot;Invalid app.port value: &quot; + portText);</span>
+<span class="nc" id="L31">        }</span>
+<span class="nc bnc" id="L32" title="All 4 branches missed.">        if (port &lt; 0 || port &gt; 65535) {</span>
+<span class="nc" id="L33">            throw new IllegalArgumentException(&quot;app.port out of range: &quot; + port);</span>
+        }
+<span class="nc" id="L35">        return new AppConfig(port, Paths.get(System.getProperty(&quot;app.dataDir&quot;, &quot;data&quot;)));</span>
+    }
+
+    /**
+     * Returns the path of the books data file.
+     *
+     * @return dataDir/books.json
+     */
+    public Path dataFile() {
+<span class="fc" id="L44">        return dataDir.resolve(&quot;books.json&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

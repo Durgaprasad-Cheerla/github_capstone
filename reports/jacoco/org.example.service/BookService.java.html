@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">github_capstone</a> &gt; <a href="index.source.html" class="el_package">org.example.service</a> &gt; <span class="el_source">BookService.java</span></div><h1>BookService.java</h1><pre class="source lang-java linenums">package org.example.service;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import org.example.domain.Book;
+import org.example.domain.BookStatus;
+import org.example.persistence.BookRepository;
+
+/** Application service for book operations. */
+public class BookService {
+
+    /**
+     * Create-book request.
+     *
+     * @param title  title
+     * @param author author
+     * @param status status name
+     */
+<span class="fc" id="L22">    public record CreateBookRequest(String title, String author, String status) { }</span>
+
+    /**
+     * Update-status request.
+     *
+     * @param status status name
+     */
+<span class="fc" id="L29">    public record UpdateStatusRequest(String status) { }</span>
+
+    private final BookRepository repository;
+<span class="fc" id="L32">    private final Object lock = new Object();</span>
+
+    /**
+     * Creates the service.
+     *
+     * @param repository backing repository
+     */
+<span class="fc" id="L39">    public BookService(BookRepository repository) {</span>
+<span class="fc" id="L40">        this.repository = repository;</span>
+<span class="fc" id="L41">    }</span>
+
+    /**
+     * Lists all books.
+     *
+     * @return all books
+     */
+    public List&lt;Book&gt; list() {
+<span class="fc" id="L49">        synchronized (lock) {</span>
+<span class="fc" id="L50">            return repository.loadAll();</span>
+        }
+    }
+
+    /**
+     * Validates and creates a book.
+     *
+     * @param req the request (may be null)
+     * @return created book
+     * @throws ValidationException if the request is invalid
+     */
+    public Book create(CreateBookRequest req) {
+<span class="fc" id="L62">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        String title = req == null ? null : req.title();</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        String author = req == null ? null : req.author();</span>
+<span class="pc bpc" id="L65" title="1 of 4 branches missed.">        if (title == null || title.isBlank()) {</span>
+<span class="fc" id="L66">            errors.put(&quot;title&quot;, &quot;Title is required&quot;);</span>
+        }
+<span class="pc bpc" id="L68" title="1 of 4 branches missed.">        if (author == null || author.isBlank()) {</span>
+<span class="fc" id="L69">            errors.put(&quot;author&quot;, &quot;Author is required&quot;);</span>
+        }
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        BookStatus status = parseStatus(req == null ? null : req.status(), errors);</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if (!errors.isEmpty()) {</span>
+<span class="fc" id="L73">            throw new ValidationException(&quot;Validation failed&quot;, errors);</span>
+        }
+<span class="fc" id="L75">        Book book = new Book(UUID.randomUUID(), title.trim(), author.trim(), status);</span>
+<span class="fc" id="L76">        synchronized (lock) {</span>
+<span class="fc" id="L77">            List&lt;Book&gt; books = new ArrayList&lt;&gt;(repository.loadAll());</span>
+<span class="fc" id="L78">            books.add(book);</span>
+<span class="fc" id="L79">            repository.saveAll(books);</span>
+<span class="fc" id="L80">        }</span>
+<span class="fc" id="L81">        return book;</span>
+    }
+
+    /**
+     * Updates the status of a book.
+     *
+     * @param id  book id
+     * @param req the request (may be null)
+     * @return updated book
+     * @throws ValidationException if the status is invalid
+     * @throws NotFoundException   if no book has the id
+     */
+    public Book updateStatus(UUID id, UpdateStatusRequest req) {
+<span class="fc" id="L94">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">        BookStatus status = parseStatus(req == null ? null : req.status(), errors);</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">        if (!errors.isEmpty()) {</span>
+<span class="nc" id="L97">            throw new ValidationException(&quot;Validation failed&quot;, errors);</span>
+        }
+<span class="fc" id="L99">        synchronized (lock) {</span>
+<span class="fc" id="L100">            List&lt;Book&gt; books = new ArrayList&lt;&gt;(repository.loadAll());</span>
+<span class="pc bfc" id="L101" title="All 2 branches covered.">            for (int i = 0; i &lt; books.size(); i++) {</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">                if (books.get(i).id().equals(id)) {</span>
+<span class="fc" id="L103">                    Book updated = books.get(i).withStatus(status);</span>
+<span class="fc" id="L104">                    books.set(i, updated);</span>
+<span class="fc" id="L105">                    repository.saveAll(books);</span>
+<span class="fc" id="L106">                    return updated;</span>
+                }
+            }
+<span class="fc" id="L109">        }</span>
+<span class="fc" id="L110">        throw new NotFoundException(&quot;Book not found&quot;);</span>
+    }
+
+    private static BookStatus parseStatus(String value, Map&lt;String, String&gt; errors) {
+<span class="pc bpc" id="L114" title="2 of 4 branches missed.">        if (value == null || value.isBlank()) {</span>
+<span class="nc" id="L115">            errors.put(&quot;status&quot;, &quot;Status is required&quot;);</span>
+<span class="nc" id="L116">            return null;</span>
+        }
+        try {
+<span class="fc" id="L119">            return BookStatus.valueOf(value.trim());</span>
+<span class="fc" id="L120">        } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L121">            errors.put(&quot;status&quot;, &quot;Status must be one of TO_READ, READING, FINISHED&quot;);</span>
+<span class="fc" id="L122">            return null;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

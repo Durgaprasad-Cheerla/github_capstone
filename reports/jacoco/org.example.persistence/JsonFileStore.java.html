@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JsonFileStore.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">github_capstone</a> &gt; <a href="index.source.html" class="el_package">org.example.persistence</a> &gt; <span class="el_source">JsonFileStore.java</span></div><h1>JsonFileStore.java</h1><pre class="source lang-java linenums">package org.example.persistence;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import org.example.domain.Book;
+
+/** Reads and atomically writes the books JSON file using Jackson. */
+public class JsonFileStore {
+<span class="fc" id="L16">    private final ObjectMapper mapper = new ObjectMapper();</span>
+    private final Path path;
+
+    /**
+     * Creates the store.
+     *
+     * @param path data file path
+     */
+<span class="fc" id="L24">    public JsonFileStore(Path path) {</span>
+<span class="fc" id="L25">        this.path = path;</span>
+<span class="fc" id="L26">    }</span>
+
+    /**
+     * Returns the data file path.
+     *
+     * @return path
+     */
+    public Path path() {
+<span class="fc" id="L34">        return path;</span>
+    }
+
+    /**
+     * Reads books; returns an empty list if the file does not exist or is empty.
+     *
+     * @return books
+     * @throws IOException if unreadable or malformed
+     */
+    public List&lt;Book&gt; read() throws IOException {
+<span class="pc bpc" id="L44" title="1 of 4 branches missed.">        if (!Files.exists(path) || Files.size(path) == 0) {</span>
+<span class="fc" id="L45">            return new ArrayList&lt;&gt;();</span>
+        }
+<span class="fc" id="L47">        List&lt;Book&gt; books = mapper.readValue(path.toFile(), new TypeReference&lt;List&lt;Book&gt;&gt;() { });</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">        return books == null ? new ArrayList&lt;&gt;() : books;</span>
+    }
+
+    /**
+     * Writes books atomically (temp file in same directory, then move/replace).
+     *
+     * @param books books to write
+     * @throws IOException on write failure
+     */
+    public void write(List&lt;Book&gt; books) throws IOException {
+<span class="fc" id="L58">        Path dir = path.toAbsolutePath().getParent();</span>
+<span class="fc" id="L59">        Files.createDirectories(dir);</span>
+<span class="fc" id="L60">        Path tmp = Files.createTempFile(dir, &quot;books&quot;, &quot;.tmp&quot;);</span>
+        try {
+<span class="fc" id="L62">            mapper.writerWithDefaultPrettyPrinter().writeValue(tmp.toFile(), books);</span>
+            try {
+<span class="fc" id="L64">                Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="nc" id="L65">            } catch (AtomicMoveNotSupportedException e) {</span>
+<span class="nc" id="L66">                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="fc" id="L67">            }</span>
+        } finally {
+<span class="fc" id="L69">            Files.deleteIfExists(tmp);</span>
+        }
+<span class="fc" id="L71">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

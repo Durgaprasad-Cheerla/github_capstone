@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>App.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">github_capstone</a> &gt; <a href="index.source.html" class="el_package">org.example</a> &gt; <span class="el_source">App.java</span></div><h1>App.java</h1><pre class="source lang-java linenums">package org.example;
+
+import com.sun.net.httpserver.HttpServer;
+import org.example.config.AppConfig;
+import org.example.http.HttpServerBootstrap;
+import org.example.persistence.FileBookRepository;
+import org.example.persistence.JsonFileStore;
+import org.example.service.BookService;
+
+/** Entry point for the Personal Reading Shelf Manager. */
+<span class="nc" id="L11">public class App {</span>
+
+    /**
+     * Starts the server. Exits with status 1 and a clear message on startup failure.
+     *
+     * @param args unused
+     */
+    public static void main(String[] args) {
+        AppConfig config;
+        try {
+<span class="nc" id="L21">            config = AppConfig.fromSystemProperties();</span>
+<span class="nc" id="L22">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L23">            fail(&quot;Startup failed: &quot; + e.getMessage());</span>
+<span class="nc" id="L24">            return;</span>
+<span class="nc" id="L25">        }</span>
+<span class="nc" id="L26">        FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));</span>
+        try {
+<span class="nc" id="L28">            repo.verifyStartup();</span>
+<span class="nc" id="L29">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L30">            fail(&quot;Startup failed: data store problem at &quot; + config.dataFile().toAbsolutePath()</span>
+<span class="nc" id="L31">                    + &quot;: &quot; + e.getMessage());</span>
+<span class="nc" id="L32">            return;</span>
+<span class="nc" id="L33">        }</span>
+        try {
+<span class="nc" id="L35">            HttpServer server = HttpServerBootstrap.start(config, new BookService(repo));</span>
+<span class="nc" id="L36">            System.out.println(&quot;Reading Shelf running at http://&quot; + AppConfig.HOST + &quot;:&quot;</span>
+<span class="nc" id="L37">                    + server.getAddress().getPort() + &quot;/&quot;);</span>
+<span class="nc" id="L38">            System.out.println(&quot;Data file: &quot; + config.dataFile().toAbsolutePath());</span>
+<span class="nc" id="L39">        } catch (Exception e) {</span>
+<span class="nc" id="L40">            fail(&quot;Startup failed: cannot bind &quot; + AppConfig.HOST + &quot;:&quot; + config.port()</span>
+<span class="nc" id="L41">                    + &quot; (&quot; + e.getMessage() + &quot;)&quot;);</span>
+<span class="nc" id="L42">        }</span>
+<span class="nc" id="L43">    }</span>
+
+    private static void fail(String message) {
+<span class="nc" id="L46">        System.err.println(message);</span>
+<span class="nc" id="L47">        System.exit(1);</span>
+<span class="nc" id="L48">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

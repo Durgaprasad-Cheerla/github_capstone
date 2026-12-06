@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StaticFileHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">github_capstone</a> &gt; <a href="index.source.html" class="el_package">org.example.http</a> &gt; <span class="el_source">StaticFileHandler.java</span></div><h1>StaticFileHandler.java</h1><pre class="source lang-java linenums">package org.example.http;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.Map;
+
+/** Serves a fixed allow-list of static assets from the classpath web folder. */
+<span class="fc" id="L11">public class StaticFileHandler implements HttpHandler {</span>
+<span class="fc" id="L12">    private static final Map&lt;String, String&gt; ROUTES = Map.of(</span>
+            &quot;/&quot;, &quot;index.html&quot;,
+            &quot;/index.html&quot;, &quot;index.html&quot;,
+            &quot;/app.js&quot;, &quot;app.js&quot;,
+            &quot;/styles.css&quot;, &quot;styles.css&quot;);
+<span class="fc" id="L17">    private static final Map&lt;String, String&gt; TYPES = Map.of(</span>
+            &quot;html&quot;, &quot;text/html; charset=utf-8&quot;,
+            &quot;js&quot;, &quot;application/javascript; charset=utf-8&quot;,
+            &quot;css&quot;, &quot;text/css; charset=utf-8&quot;);
+
+    /**
+     * Serves GET requests for known assets; 404 otherwise.
+     *
+     * @param ex exchange
+     * @throws IOException on I/O failure
+     */
+    @Override
+    public void handle(HttpExchange ex) throws IOException {
+<span class="nc bnc" id="L30" title="All 2 branches missed.">        if (!&quot;GET&quot;.equals(ex.getRequestMethod())) {</span>
+<span class="nc" id="L31">            ex.sendResponseHeaders(405, -1);</span>
+<span class="nc" id="L32">            ex.close();</span>
+<span class="nc" id="L33">            return;</span>
+        }
+<span class="nc" id="L35">        String file = ROUTES.get(ex.getRequestURI().getPath());</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">        if (file == null) {</span>
+<span class="nc" id="L37">            JsonSupport.send(ex, 404, ErrorResponse.of(&quot;NOT_FOUND&quot;, &quot;Not found&quot;));</span>
+<span class="nc" id="L38">            return;</span>
+        }
+<span class="nc" id="L40">        try (InputStream in = StaticFileHandler.class.getResourceAsStream(&quot;/web/&quot; + file)) {</span>
+<span class="nc bnc" id="L41" title="All 2 branches missed.">            if (in == null) {</span>
+<span class="nc" id="L42">                JsonSupport.send(ex, 404, ErrorResponse.of(&quot;NOT_FOUND&quot;, &quot;Not found&quot;));</span>
+<span class="nc" id="L43">                return;</span>
+            }
+<span class="nc" id="L45">            byte[] bytes = in.readAllBytes();</span>
+<span class="nc" id="L46">            ex.getResponseHeaders().set(&quot;Content-Type&quot;, TYPES.get(file.substring(file.lastIndexOf('.') + 1)));</span>
+<span class="nc" id="L47">            ex.getResponseHeaders().set(&quot;Cache-Control&quot;, &quot;no-cache&quot;);</span>
+<span class="nc" id="L48">            ex.sendResponseHeaders(200, bytes.length);</span>
+<span class="nc" id="L49">            try (OutputStream os = ex.getResponseBody()) {</span>
+<span class="nc" id="L50">                os.write(bytes);</span>
+            }
+<span class="nc bnc" id="L52" title="All 2 branches missed.">        }</span>
+<span class="nc" id="L53">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
