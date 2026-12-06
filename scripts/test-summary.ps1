@@ -5,10 +5,16 @@ param(
 
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
 
-function Get-Counts([string]$folder) {
+function Get-Counts([string]$folder, [string]$mode) {
     $tests = 0; $failures = 0; $errors = 0; $skipped = 0; $seconds = 0.0
     if (Test-Path $folder) {
         foreach ($file in Get-ChildItem -Path $folder -Filter "TEST-*.xml") {
+            if ($mode -eq "e2e") {
+                if ($file.Name -notlike "TEST-*E2E.xml") { continue }
+            } else {
+                if ($file.Name -like "TEST-*E2E.xml") { continue }
+            }
+
             [xml]$doc = Get-Content -Raw -Path $file.FullName
             $suite = $doc.testsuite
             $tests    += [int]$suite.tests
@@ -28,8 +34,8 @@ function Get-Counts([string]$folder) {
     }
 }
 
-$unit = Get-Counts "reports\surefire-reports-default"
-$e2e  = Get-Counts "reports\surefire-reports-e2e"
+$unit = Get-Counts "reports\surefire-reports-default" "default"
+$e2e  = Get-Counts "reports\surefire-reports-e2e" "e2e"
 $total   = $unit.Total   + $e2e.Total
 $passed  = $unit.Passed  + $e2e.Passed
 $failed  = $unit.Failed  + $e2e.Failed
@@ -62,7 +68,7 @@ $summary = @"
 | Suite | Total | Passed | Failed | Skipped | Seconds |
 |---|---:|---:|---:|---:|---:|
 | Unit and integration (mvn clean verify) | $($unit.Total) | $($unit.Passed) | $($unit.Failed) | $($unit.Skipped) | $($unit.Seconds) |
-| Selenium E2E (mvn clean verify -Pe2e) | $($e2e.Total) | $($e2e.Passed) | $($e2e.Failed) | $($e2e.Skipped) | $($e2e.Seconds) |
+| Selenium E2E classes (mvn clean verify -Pe2e) | $($e2e.Total) | $($e2e.Passed) | $($e2e.Failed) | $($e2e.Skipped) | $($e2e.Seconds) |
 | **Overall** | **$total** | **$passed** | **$failed** | **$skipped** | |
 
 ## Coverage
