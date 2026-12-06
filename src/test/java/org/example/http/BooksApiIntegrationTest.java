@@ -37,7 +37,7 @@ class BooksApiIntegrationTest {
 
     @Test
     void getBooks_initiallyEmpty_returns200AndEmptyArray(@TempDir Path tempDir) throws Exception {
-        AppConfig config = AppConfig.from(0, tempDir);
+        AppConfig config = new AppConfig(0, tempDir);
         FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));
         repo.verifyStartup();
         server = HttpServerBootstrap.start(config, new BookService(repo));
@@ -58,7 +58,7 @@ class BooksApiIntegrationTest {
 
     @Test
     void postBook_thenGetBooks_returns201ThenListContainsCreated(@TempDir Path tempDir) throws Exception {
-        AppConfig config = AppConfig.from(0, tempDir);
+        AppConfig config = new AppConfig(0, tempDir);
         FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));
         repo.verifyStartup();
         server = HttpServerBootstrap.start(config, new BookService(repo));
@@ -94,7 +94,7 @@ class BooksApiIntegrationTest {
 
     @Test
     void postBook_validationErrors_returns400AndFieldErrors(@TempDir Path tempDir) throws Exception {
-        AppConfig config = AppConfig.from(0, tempDir);
+        AppConfig config = new AppConfig(0, tempDir);
         FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));
         repo.verifyStartup();
         server = HttpServerBootstrap.start(config, new BookService(repo));
@@ -118,7 +118,7 @@ class BooksApiIntegrationTest {
 
     @Test
     void putStatus_unknownBook_returns404(@TempDir Path tempDir) throws Exception {
-        AppConfig config = AppConfig.from(0, tempDir);
+        AppConfig config = new AppConfig(0, tempDir);
         FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));
         repo.verifyStartup();
         server = HttpServerBootstrap.start(config, new BookService(repo));
@@ -142,7 +142,7 @@ class BooksApiIntegrationTest {
         // Create a directory where the file path should be, so JsonFileStore write fails
         Path dataFile = tempDir.resolve("books.json");
         Files.createDirectory(dataFile);
-        AppConfig config = AppConfig.from(0, tempDir);
+        AppConfig config = new AppConfig(0, tempDir);
 
         // note: config.dataFile() points to tempDir/books.json which is now a directory
         FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));
