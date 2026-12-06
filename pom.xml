@@ -69,7 +69,13 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.6.1</version>
         <configuration>
-          <!-- Default: run unit tests only; exclude E2E tests -->
+          <!-- Default: run unit + integration tests; exclude E2E tests -->
+          <includes>
+            <include>**/*Test.java</include>
+            <include>**/*Tests.java</include>
+            <include>**/*IT.java</include>
+            <include>**/*ITCase.java</include>
+          </includes>
           <excludes>
             <exclude>**/*E2E.java</exclude>
           </excludes>
@@ -93,6 +99,14 @@
             <goals>
               <goal>report</goal>
             </goals>
+            <configuration>
+              <!-- Ensure scripts can read machine-friendly coverage output -->
+              <formats>
+                <format>HTML</format>
+                <format>XML</format>
+                <format>CSV</format>
+              </formats>
+            </configuration>
           </execution>
         </executions>
       </plugin>
@@ -124,6 +138,8 @@
               <excludes>
                 <exclude>**/*Test.java</exclude>
                 <exclude>**/*Tests.java</exclude>
+                <exclude>**/*IT.java</exclude>
+                <exclude>**/*ITCase.java</exclude>
               </excludes>
             </configuration>
           </plugin>
