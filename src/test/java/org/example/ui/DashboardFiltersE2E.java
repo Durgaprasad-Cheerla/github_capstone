@@ -38,7 +38,8 @@ class DashboardFiltersE2E {
     }
 
     @Test
-    void filterButtons_showCounts_andActiveState_updatesAfterAddAndStatusChange(@TempDir java.nio.file.Path tempDir) {
+    void filterButtons_showCounts_andActiveState_updatesAfterAddAndStatusChange(@TempDir java.nio.file.Path tempDir)
+            throws Exception {
         AppConfig config = new AppConfig(0, tempDir);
         FileBookRepository repo = new FileBookRepository(new JsonFileStore(config.dataFile()));
         repo.verifyStartup();
