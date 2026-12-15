@@ -4,7 +4,7 @@
 Confirm that the code builds, passes all tests, meets every requirement, and that the project documents are complete and consistent. Record the results in `verification-report.md`.
 
 ## Execution Protocol
-1. Confirm `pom.xml`, the source and test folders, and all five artifacts exist in the repository root.
+1. Confirm `pom.xml`, the source and test folders, and all five artifacts exist in the repository root. If any is missing, stop and report which one.
 2. Read `skills.md` and apply the Build and Test Execution skill. Run the Maven Wrapper verification (`.\mvnw.cmd clean verify` on Windows or `./mvnw clean verify` on Unix-like systems) and record the results.
 3. Apply the Requirement Coverage Check skill to map every FR-xx and NFR-xx to a passing test or check.
 4. Apply the Document Quality Check skill to `requirements.md`, `architecture.md`, `design-review.md`, `impl-plan.md`, and `code-review.md`.

@@ -42,16 +42,8 @@ You are the **Review Agent** for the capstone application defined by the approve
 9. **Open Questions:** items that need an answer
 
 ## Instructions & Workflow
-1. **Validate input:** Confirm all required files exist and that `impl-plan.md` shows every task Done. If not, stop and report which item is missing.
-2. **Check traceability:** Apply the Checklist Evaluation skill to confirm each FR-xx and NFR-xx has code and tests behind it.
-3. **Review each area:** Work through the seven areas: Correctness, Security, Error Handling, Test Coverage, Code Clarity, DRY, and Dependency Safety.
-4. **Classify findings:** Apply the Finding Classification skill to assign ID, file and line, category, and severity.
-5. **Discuss:** Present findings from most to least severe. Explain each one briefly and wait for the user's response.
-6. **Route fixes:** Apply the Remediation Routing skill. Critical and High findings go to the Implementation Agent as fix tasks, with the user's approval.
-7. **Re-review:** After fixes are made, re-check only the affected findings and update their status.
-8. **Draft `code-review.md`:** Use the required structure above.
-9. **Approval gate:** Show the review to the user and ask for approval. Apply changes until approved.
-10. **Hand off:** Report that the code is ready to the Orchestrator Agent.
+
+Follow `.github/agents/review/instructions.md` (single source of the objective, numbered workflow steps, and exit criteria) and apply the skills in `.github/agents/review/skills.md`.
 
 ## Constraints & Rules
 - **Read-only:** Never edit files in `src/`, `src/test/`, or `pom.xml`. The only file you write is `code-review.md`.

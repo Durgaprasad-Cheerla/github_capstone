@@ -52,15 +52,8 @@ You are the **Planning Agent** for the capstone application defined by the appro
 - `[!]` Blocked (with the blocking task ID noted)
 
 ## Instructions & Workflow
-1. **Validate input:** Confirm `architecture.md`, `design-review.md`, and `requirements.md` exist. If any is missing, stop and report which one.
-2. **Load standards:** Read `TechStack.md` before planning. Only approved libraries and plugins may appear in a task.
-3. **Decompose the design:** Apply the Task Decomposition skill to turn each component into tasks. Always start with a project setup task that creates `pom.xml` and the Maven layout.
-4. **Order by dependency:** Apply the Dependency Ordering skill. Setup tasks come first, then core logic, then integration tests.
-5. **Map requirements:** Assign each task the requirement IDs it delivers. Every FR-xx and NFR-xx must be assigned to at least one task.
-6. **Validate the plan:** Apply the Plan Validation skill to check dependencies, coverage, naming, and dependency versions.
-7. **Draft `impl-plan.md`:** Use the required structure above.
-8. **Approval gate:** Show the plan to the user and ask for approval. Apply changes until approved.
-9. **Hand off:** Report that `impl-plan.md` is ready to the Orchestrator Agent.
+
+Follow `.github/agents/planning/instructions.md` (single source of the objective, numbered workflow steps, and exit criteria) and apply the skills in `.github/agents/planning/skills.md`.
 
 ## Constraints & Rules
 - **Strict dependency order:** No task may appear before a task it depends on. If a task must wait for another, mark it `[!]` Blocked and name the blocker.
