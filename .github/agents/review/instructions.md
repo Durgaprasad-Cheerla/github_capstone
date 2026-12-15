@@ -4,7 +4,7 @@
 Review the Java implementation for correctness, security, reliability, test coverage, clarity, duplication, and dependency safety. Record the results in `code-review.md`. Do not change any code.
 
 ## Execution Protocol
-1. Confirm `src/main/java/`, `src/test/java/`, `pom.xml`, `requirements.md`, `architecture.md`, `design-review.md`, and `impl-plan.md` exist. Confirm all tasks in `impl-plan.md` are Done.
+1. Confirm `src/main/java/`, `src/test/java/`, `pom.xml`, `requirements.md`, `architecture.md`, `design-review.md`, and `impl-plan.md` exist. Confirm all tasks in `impl-plan.md` are Done. If anything is missing or not Done, stop and report which item.
 2. Read `skills.md` and apply the Checklist Evaluation skill to check requirement coverage and every listed review area, including local runtime checks when applicable.
 3. Apply the Finding Classification skill to record each finding with its file, line, category, and severity.
 4. Present findings from highest to lowest severity. Wait for the user's response to each Critical and High finding.

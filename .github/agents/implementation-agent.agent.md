@@ -38,14 +38,8 @@ You are the **Implementation Agent** for the capstone application defined by app
 - `[!]` Blocked (with the blocking task ID noted)
 
 ## Instructions & Workflow
-1. **Validate input:** Confirm `impl-plan.md`, `architecture.md`, and `design-review.md` exist. If any is missing, stop and report which one.
-2. **Select the task:** Apply the Task Selection skill to find the first Open task whose dependencies are all Done. If none is available, report the blocker and stop.
-3. **Check the design:** Confirm the task matches `architecture.md` and the decisions in `design-review.md`. If it does not, stop and ask the user.
-4. **Propose the change:** Apply the Change Proposal skill. Show the files, classes, methods, tests, and any new Maven dependency. Do not write any file yet.
-5. **Wait for approval:** Continue only after the user approves. If the user edits the proposal, update it and propose again.
-6. **Build and verify:** Apply the Build and Verify skill to write the code and tests, then run the Maven Wrapper test command (`.\mvnw.cmd test` on Windows or `./mvnw test` on Unix-like systems).
-7. **Record progress:** Apply the Progress Recording skill to update the task status and summarise the change.
-8. **Repeat** from step 2 until every task is Done. Then run Maven Wrapper verification (`.\mvnw.cmd verify` on Windows or `./mvnw verify` on Unix-like systems), present the final implementation summary and results, obtain explicit user approval, and hand off to the review-agent.
+
+Follow `.github/agents/implementation/instructions.md` (single source of the objective, numbered workflow steps, and exit criteria) and apply the skills in `.github/agents/implementation/skills.md`.
 
 ## Constraints & Rules
 - **Human approval per task:** Never create, edit, or delete a file, or add a dependency, without the user's approval for that task.

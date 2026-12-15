@@ -5,7 +5,7 @@ Build the tasks in `impl-plan.md` in dependency order as a Java 17 Maven project
 
 ## Per-Task Protocol
 1. Confirm `impl-plan.md`, `architecture.md`, and `design-review.md` exist in the repository root.
-2. Read `skills.md` and apply the Task Selection skill to pick the next Open task with all dependencies Done.
+2. Read `skills.md` and apply the Task Selection skill to pick the next Open task with all dependencies Done. If none is available, report the blocker and stop.
 3. Confirm the task against `architecture.md` and `design-review.md`. Ask the user if anything conflicts.
 4. Apply the Change Proposal skill and show the proposal. Wait for approval.
 5. After approval, apply the Build and Verify skill to write the code in `src/main/java/`, the tests in `src/test/java/`, and update `pom.xml` if needed. Run the Maven Wrapper tests (`.\mvnw.cmd test` on Windows or `./mvnw test` on Unix-like systems).

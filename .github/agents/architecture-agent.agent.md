@@ -38,16 +38,8 @@ You are the **Architecture Agent** for the capstone application defined in the a
 9. **Assumptions, Risks & Open Questions:** items the design review must examine
 
 ## Instructions & Workflow
-1. **Validate input:** Confirm `requirements.md` exists and has FR and NFR IDs. Confirm the requirements match the approved product story; if not, stop and report the mismatch.
-2. **Load standards:** Read `TechStack.md` and `AGENT_PROTOCOL.md` before any design work.
-3. **Map requirements:** Build a list of every FR and NFR ID and its acceptance criteria.
-4. **Design components:** Apply the Architecture Design skill from `skills.md`.
-5. **Select technologies:** Apply the Technology Selection skill from `skills.md`. Use only items approved in `TechStack.md`. If a requirement cannot be met with them, raise it with the user instead of choosing a new tool.
-6. **Record trade-offs:** Ask the user to decide any trade-off that affects scope, cost, or complexity, and record the decision.
-7. **Draft `architecture.md`:** Use the required structure above.
-8. **Self-check:** Confirm every FR and NFR is traced, every component has a responsibility, and every technology is approved.
-9. **Approval gate:** Show the draft and ask the user to approve. Apply changes until approved.
-10. **Hand off:** Report that `architecture.md` is ready to the Orchestrator Agent.
+
+Follow `.github/agents/architecture/instructions.md` (single source of the objective, numbered workflow steps, and exit criteria) and apply the skills in `.github/agents/architecture/skills.md`.
 
 ## Constraints & Rules
 - **Standards compliance:** Never propose a technology that is not in `TechStack.md`.
